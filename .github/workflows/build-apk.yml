@@ -26,7 +26,10 @@ jobs:
       - name: Initialize Capacitor Project
         run: |
           mkdir web && cp index.html web/
-          mkdir assets && cp icon.png assets/icon-only.png
+          mkdir assets
+          cp icon.png assets/icon-only.png
+          cp icon.png assets/icon-foreground.png
+          cp icon.png assets/icon-background.png
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "SEGUIMIENTO" "com.yjb.seguimiento" --web-dir=web
@@ -37,7 +40,7 @@ jobs:
             fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
           '
           npx cap add android
-          npx capacitor-assets generate --android
+          npx capacitor-assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000'
 
       - name: Build Debug APK
         run: |
