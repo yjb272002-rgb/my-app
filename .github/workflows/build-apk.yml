@@ -26,8 +26,9 @@ jobs:
       - name: Initialize Capacitor Project
         run: |
           mkdir web && cp index.html web/
+          mkdir assets && cp icon.png assets/icon-only.png
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "SEGUIMIENTO" "com.yjb.seguimiento" --web-dir=web
           node -e '
             const fs = require("fs");
@@ -36,6 +37,7 @@ jobs:
             fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
           '
           npx cap add android
+          npx capacitor-assets generate --android
 
       - name: Build Debug APK
         run: |
