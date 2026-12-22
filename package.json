@@ -1,0 +1,19 @@
+{
+  "name": "flowag-vida",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App Android de organización personal (hábitos, presupuesto, gym, estudio y más)",
+  "scripts": {
+    "www": "node copiar-web.js",
+    "android": "npm run www && npx cap add android && npx cap sync android",
+    "sync": "npm run www && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
